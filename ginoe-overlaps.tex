@@ -1,0 +1,515 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\erfc}{\operatorname{erfc}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Poi}{\operatorname{Poi}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\one}{\mathbf 1}
+\DeclareMathOperator{\Pf}{Pf}
+
+\title{Self-overlaps of complex eigenvalues of real Ginibre matrices}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer
+Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Research done in partnership with Axia
+(BRAG Research Partnership).}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For a nonreal eigenvalue of an $n\times n$ real Ginibre matrix, conditioned to lie at a given point at distance of
+order $\sqrt n$ from the real axis, we prove that its diagonal overlap (the self-overlap of its left and right eigenvectors) has the same limiting law as for complex
+Ginibre matrices. At the spectral edge the limit has the density found by Fyodorov for the complex ensemble, and in the
+bulk it is the inverse Gamma law of Bourgade and Dubach. W\"urfel, Crumpton and Fyodorov computed the mean
+self-overlap in this setting, observed the agreement of the full laws in simulations, and posed its proof as an open
+problem. The proof compares the two ensembles in real and complex Schur coordinates. Real Schur blocks near the tagged
+eigenvalue produce the same independent exponential factors as the complex Schur entries, and the logarithmic
+contribution of the distant eigenvalues concentrates around a deterministic quantity that is the same for both
+ensembles.
+\end{abstract}
+
+\section{Introduction}
+
+Let $M$ be an $n\times n$ matrix with a simple eigenvalue $\lambda$, right eigenvector $r$ and left eigenvector
+$\ell$, normalized by $\ell^*r=1$. The diagonal overlap, or self-overlap, $O=\|r\|^2\|\ell\|^2\ge1$ measures the
+non-normality of $M$ at $\lambda$: it is the squared condition number of $\lambda$. For the complex Ginibre ensemble,
+with independent standard complex Gaussian entries, Chalker and Mehlig found that $O$ is of order $n$ in the bulk of
+the spectrum \cite{CM}. Bourgade and Dubach determined its limiting law: conditionally on an eigenvalue at
+$\sqrt n\,w$ with $|w|<1$, the ratio $O/(n(1-|w|^2))$ converges to $1/\gamma_2$, where $\gamma_2$ has the Gamma
+law with shape $2$ \cite[Theorem~1.1]{BD}. Fyodorov computed the joint density of an eigenvalue and its self-overlap
+for finite $n$, recovered the bulk law, and found the limit at the edge $|z|=\sqrt n+O(1)$, where $O$ is of order
+$\sqrt n$ \cite[(2.24)--(2.25)]{Fyo}. He also treated the real eigenvalues of real Ginibre matrices.
+
+For the complex eigenvalues of real Ginibre matrices the law of $O$ is not known in closed form. W\"urfel, Crumpton
+and Fyodorov computed the mean self-overlap at every point of the complex plane, found that it agrees with the
+complex Ginibre mean in the bulk and at the edge away from the real axis, and compared the full distribution with the
+complex Ginibre law in simulations \cite[Section~2.3 and Figure~7]{WCF}. They wrote that rigorously proving this
+equivalence in the bulk and at the edge ``remains an outstanding challenge'' \cite[Section~2.3]{WCF}. Universality
+results for self-overlaps of matrices with i.i.d.\ entries cover eigenvalues of complex matrices and real eigenvalues
+of real matrices \cite{Osman}, and the decay of off-diagonal overlaps for i.i.d.\ matrices is known in both symmetry
+classes \cite{CEX}. Chen, Xiao and Ryu derived expressions for overlaps in the bulk and near the origin in ten
+non-Hermitian symmetry classes by fermionic replica nonlinear $\sigma$ models \cite{CXR}. We answer the question of \cite{WCF} at a fixed nonreal angle.
+
+Let $G_n$ have independent $N(0,1)$ entries and $H_n$ independent entries $(X+iY)/\sqrt2$ with $X,Y$ independent
+$N(0,1)$. For $z$ in the open upper half-plane let $\mathcal L^{\mathrm r}_n(z)$ and $\mathcal L^{\mathrm c}_n(z)$
+be the laws of the self-overlap of an eigenvalue of $G_n$, respectively $H_n$, conditioned to be at $z$. These are
+disintegrations of the expected marked eigenvalue measures, and we use the versions that are continuous in $z$,
+given by the partial Schur coordinates of Section~\ref{sec:schur}.
+
+\begin{theorem}[Edge]\label{thm:edge}
+Fix $s\in\R$ and $0<\theta<\pi$, and let $z_n=e^{i\theta}(\sqrt n+s)$. If $O^{\bullet}_n$ has law
+$\mathcal L^{\bullet}_n(z_n)$, $\bullet\in\{\mathrm r,\mathrm c\}$, then $(O^{\mathrm r}_n-1)/\sqrt n$ and
+$(O^{\mathrm c}_n-1)/\sqrt n$ converge in law to the same probability law on $(0,\infty)$, with density
+\[
+  \frac{2\pi}{\erfc(\sqrt2\,s)}\,P_{\mathrm{edge}}(\sigma,s),\qquad \sigma>0,
+\]
+where $P_{\mathrm{edge}}$ is the complex Ginibre joint edge density of \cite[(2.25)]{Fyo}.
+\end{theorem}
+
+\begin{theorem}[Bulk]\label{thm:bulk}
+Fix $w$ with $|w|<1$ and $\im w>0$, and let $z_n=\sqrt n\,w$. If $O^{\bullet}_n$ has law
+$\mathcal L^{\bullet}_n(z_n)$, then $O^{\mathrm r}_n/(n(1-|w|^2))$ and $O^{\mathrm c}_n/(n(1-|w|^2))$ both
+converge in law to $1/\gamma_2$.
+\end{theorem}
+
+In words: away from the real axis, a real Ginibre matrix is as non-normal at its complex eigenvalues as a
+complex Ginibre matrix, in law and not only on average. Both theorems follow from one comparison, Proposition~\ref{prop:compare}: whenever the tagged point stays at
+distance of order $\sqrt n$ from the real axis and the eigenvalue density there has a positive limit, the
+logarithms of the two self-overlaps, shifted by the same deterministic amount, have characteristic functions whose
+difference tends to zero. The limits for complex Ginibre are those of \cite{Fyo} and \cite{BD}.
+
+The proof has three parts. In Section~\ref{sec:schur} we write the self-overlap as a product over the Schur blocks,
+as Bourgade and Dubach did for complex Ginibre \cite[Theorem~2.2]{BD}, and show that a real $2\times2$ block close to
+the tagged eigenvalue contributes the same exponential factor as a complex Schur entry. Section~\ref{sec:palm}
+compares the Palm kernels of the two ensembles near the tagged point, using the Pfaffian structure of real Ginibre
+\cite{BS,RS}. Section~\ref{sec:far} shows that the contribution of the distant eigenvalues concentrates.
+Section~\ref{sec:limits} assembles the proofs, and Section~\ref{sec:open} lists open problems.
+
+\section{Schur factors}\label{sec:schur}
+
+Throughout, a bar denotes complex conjugation and a star the adjoint; $\|\cdot\|$ is the Euclidean norm of a vector
+or the operator norm of a matrix and $\|\cdot\|_{\mathrm F}$ the Frobenius norm. For real Ginibre we tag an
+eigenvalue in the upper half-plane; the rest of the spectrum consists of the conjugates of the other upper
+eigenvalues and of the real eigenvalues. A reduced Palm law at $z$ is the law of the remaining eigenvalues, obtained by
+weighting by the presence of an eigenvalue at $z$ and removing it (for real Ginibre, removing the pair $z,\bar z$).
+
+In a real Schur form place the tagged block first, then the blocks whose upper eigenvalue lies within distance $R$
+of $z$, then the remaining blocks, where $R\ge1$; within each group use any measurable ordering that depends only
+on the spectrum. A nonreal block has the form
+\[
+ B=\begin{pmatrix}x&b\\-c&x\end{pmatrix},\qquad w=x+iy,\quad y=\sqrt{bc}>0,\quad \delta=b-c\ge0.
+\]
+Conditionally on the eigenvalues and diagonal blocks, the strictly upper block entries are independent standard real
+Gaussians, and, given the eigenvalues, the shape parameter $\delta$ of a block has density on $[0,\infty)$
+proportional to
+\begin{equation}\label{eq:shape}
+ \frac{\delta e^{-\delta^2/2}}{\sqrt{4y^2+\delta^2}}.
+\end{equation}
+This follows from the partial real Schur decomposition of Edelman \cite{Ede}: the Jacobian for a nonreal pair
+is proportional to $(b-c)|\det(wI-G')|^2$, where $G'$ is the remaining real matrix, as written out in
+\cite[(3.1)--(3.3)]{WCF}; the change of variables $(b,c)\mapsto(y,\delta)$ contributes $2y/\sqrt{4y^2+\delta^2}$,
+and $b^2+c^2=2y^2+\delta^2$. For a real singleton $x$ the partial Schur Jacobian is $|\det(xI-G')|$. The moments of
+\eqref{eq:shape} are bounded uniformly in $y>0$: the weight $1/\sqrt{4y^2+\delta^2}$ is decreasing in $\delta$, so
+the reweighted Rayleigh law is stochastically smaller than the Rayleigh law.
+
+\emph{The mark laws.} For the tagged block the remaining matrix has its Gaussian density tilted by
+$|\det(zI-G')|^2$. For bounded continuous functions of the self-overlap, the integral against this tilted density,
+the shape density \eqref{eq:shape} and the Gaussian upper blocks is continuous in $z$ in the upper half-plane: on a
+compact set the tilted density has an integrable polynomial-times-Gaussian majorant, the shape density has a uniform
+integrable majorant, and the resolvent of $G'$ at $z$ exists almost surely. This continuous version is
+$\mathcal L^{\mathrm r}_n(z)$. Complex partial Schur coordinates, with a scalar tagged block and the tilt
+$|\det(zI-H')|^2$ \cite[Proposition~4.1]{Fyo}, give $\mathcal L^{\mathrm c}_n(z)$ in the same way. A different
+version of the disintegration could be changed at the single point $z_n$ for every $n$, so the theorems are stated for
+these versions.
+
+\emph{The product formula.} Write $v$ for the nonzero part of the left eigenrow on the blocks already revealed and
+$W$ for the Gaussian block column from those coordinates to the next block $B$. The new part of the row is
+$vW(zI-B)^{-1}$. The right eigenvector is supported on the first block, so the self-overlap is multiplied by
+$1+X_B$, where
+\[
+ Y=(v/\|v\|)W,\qquad F_B=(zI-B)^{-1},\qquad X_B=\|YF_B\|^2 .
+\]
+Given the spectrum, the diagonal blocks and the previously revealed columns, $\EE[Y^*Y]=I$, so
+$\mu_B=\EE[X_B\mid\text{past}]=\|F_B\|_{\mathrm F}^2$. With $a(w)=|z-w|^{-2}$ and $b_z(w)=|z-\bar w|^{-2}$,
+\begin{equation}\label{eq:mu}
+ \mu_B=a(w)+b_z(w)+\delta^2a(w)b_z(w)
+\end{equation}
+for a pair, since the squared Frobenius norm of the adjugate of $zI-B$ is $2|z-x|^2+b^2+c^2$ and its squared
+determinant is $|z-w|^2|z-\bar w|^2$; for a real singleton $\mu_B=a(x)$. In both cases $X_B$ is a nonnegative
+quadratic form in independent real standard Gaussians, so $\EE[X_B^2\mid\text{past}]\le3\mu_B^2$.
+
+The tagged block itself contributes $O_0=1+\delta_0^2/(4(\im z)^2)$, the squared Frobenius norm of its rank-one
+spectral projector $(B_0-\bar zI)/(z-\bar z)$, where $\delta_0$ is its shape parameter. The density of the tagged block's parameters factorizes, so $\delta_0$ is
+independent of the remaining matrix $G'$ and has density \eqref{eq:shape} with $y=\im z$; hence
+$\EE\log O_0=O((\im z)^{-2})$. For complex Ginibre one starts from $O_0=1$, and the factors are $1+E_wa(w)$ with
+conditionally independent mean-one exponential variables $E_w$ \cite[Theorem~2.2]{BD}.
+
+From now on $z=z_n$ is a sequence in the upper half-plane with
+\begin{equation}\label{eq:H}
+ \im z_n\ge c\sqrt n,\qquad |z_n|\le\sqrt n+C,\qquad K_n(z_n,z_n)\to\kappa>0,
+\end{equation}
+where $K_n$ is the complex Ginibre kernel of Section~\ref{sec:palm}. Both theorems satisfy \eqref{eq:H}: at the edge
+$c<\sin\theta$ and $\kappa=\erfc(\sqrt2\,s)/(2\pi)$, and in the bulk $c<\im w$ and $\kappa=1/\pi$, because
+$\pi K_m(z,z)=\PP(\Poi(|z|^2)\le m-1)$. From now on $C,c'$ denote positive constants that depend only on the
+constants in \eqref{eq:H} and may change from line to line; $C_R$, $C_\eta$ and $C_\varepsilon$ depend in addition on
+$R$, $\eta$ or $\varepsilon$.
+
+\begin{lemma}\label{lem:near}
+For fixed $R$, as $n\to\infty$, the sum of $\log(1+X_B)$ over the real blocks with $0<|w-z|\le R$ differs by
+$o_{\PP}(1)$ from
+\[
+ L_R^{\mathrm r}=\sum_{0<|w-z|\le R}\log(1+E_wa(w)),
+\]
+where, conditionally on the spectrum, the $E_w$ are independent mean-one exponential variables. The complex
+contribution $L_R^{\mathrm c}$ is given by the same formula over the complex Palm points.
+\end{lemma}
+
+\begin{proof}
+Let $q=(1,-i)/\sqrt2$, a unit left eigenrow of the normal block
+$B'=\left(\begin{smallmatrix}x&y\\-y&x\end{smallmatrix}\right)$ for the eigenvalue $w$. Given the past, the two
+entries $Y_1,Y_2$ of $Y$ are independent and identically distributed centered Gaussian vectors in $\C\cong\R^2$
+(possibly degenerate) with $\EE|Y_1|^2=1$. Hence $Yq^*=(Y_1+iY_2)/\sqrt2$ is a centered complex Gaussian with
+$\EE|Yq^*|^2=1$ and $\EE[(Yq^*)^2]=0$, that is, a standard circular complex Gaussian, and $E_w=|Yq^*|^2$ is a mean-one
+exponential variable whose conditional law does not depend on the past. Iterated conditioning gives the joint law.
+
+The adjugates of $zI-B$ and $zI-B'$ differ by a matrix of norm at most $\delta$, since $c\le y\le b$, and their
+determinants are equal. The spectral decomposition of $B'$ therefore gives
+\[
+ \Big\|F_B-\frac{q^*q}{z-w}\Big\|\le\frac1{|z-\bar w|}\Big(1+\frac{\delta}{|z-w|}\Big).
+\]
+For $\eta\le|z-w|\le R$ with fixed $\eta>0$ the right side is $O_\eta((1+\delta)/\sqrt n)$ by \eqref{eq:H}. Since
+$\EE\|YM\|^2=\|M\|_{\mathrm F}^2$ for every matrix $M$, Cauchy--Schwarz bounds the conditional mean of
+$|X_B-E_wa(w)|$ by $C_\eta(1+\delta)^2/\sqrt n$, and $\log(1+\cdot)$ is $1$-Lipschitz on $[0,\infty)$. The Palm
+one-point density is bounded on the $R$-disk (Section~\ref{sec:palm}), so the expected number of blocks there is
+bounded and the probability of a block at distance less than $\eta$ is $O(\eta^2)$. With the uniform shape moments
+this gives the claim on the annulus as $n\to\infty$, and then $\eta\downarrow0$.
+\end{proof}
+
+\section{Palm kernels near the tagged point}\label{sec:palm}
+
+Write $dA$ for Lebesgue measure on $\C$. For $m\ge1$ the complex Ginibre kernel is
+\[
+ K_m(w,u)=\frac1\pi e^{-(|w|^2+|u|^2)/2}\sum_{j=0}^{m-1}\frac{(w\bar u)^j}{j!},
+\]
+the kernel of the orthogonal projection onto the first $m$ Gaussian-weighted monomials in $L^2(dA)$. Hence
+\begin{equation}\label{eq:proj}
+ |K_m(w,u)|\le\frac1\pi,\qquad\int_\C|K_m(w,u)|^2dA(u)=K_m(w,w)\le\frac1\pi .
+\end{equation}
+The correlation functions of complex Ginibre are determinants of $K_n$; written as Pfaffians in interleaved two-slot
+order, their block kernel is $\mathcal K^{\mathrm c}(w,u)=\left(\begin{smallmatrix}0&K_n(w,u)\\-K_n(u,w)&0
+\end{smallmatrix}\right)$.
+
+The upper eigenvalues of real Ginibre form a Pfaffian point process \cite[Theorem~8]{BS}, with the kernel given for
+both parities of $n$ in \cite[(2.2)--(2.3)]{RS}. Its blocks are
+$\mathcal K^{\mathrm r}(w,u)=\left(\begin{smallmatrix}D(w,u)&S(w,u)\\-S(u,w)&I(w,u)\end{smallmatrix}\right)$
+with $D(w,u)=-iS(w,\bar u)$ and $I(w,u)=iS(\bar w,u)$. After multiplying the two slots at each point $w$ by
+$e^{i\Re(w)\im(w)}$ and its inverse, which has determinant one and changes no correlation function,
+\begin{equation}\label{eq:S}
+ S(w,u)=i\sqrt{\pi/2}\,(\bar u-w)\,g(\im w)g(\im u)K_{n-1}(w,u),\qquad g(y)=e^{y^2}\sqrt{\erfc(\sqrt2|y|)},
+\end{equation}
+and $S$ on lower half-plane arguments denotes the continuation of this formula. Integration by parts in
+$\erfc(x)=2\pi^{-1/2}\int_x^\infty e^{-v^2}dv$ gives
+\begin{equation}\label{eq:erfc}
+ g(y)^2=\frac{1+O(y^{-2})}{\sqrt{2\pi}\,y},\qquad y\to+\infty,
+\end{equation}
+and $\|K_n-K_{n-1}\|_\infty=O(n^{-1/2})$ by Stirling's formula applied to the last weighted monomial. In particular
+$S(z,z)=\sqrt{2\pi}\,\im(z)\,g(\im z)^2K_{n-1}(z,z)\to\kappa$ under \eqref{eq:H}.
+
+For either kernel the reduced Palm kernel at $z$ is
+\begin{equation}\label{eq:Palm}
+ \mathcal K_z(w,u)=\mathcal K(w,u)-\mathcal K(w,z)\mathcal K(z,z)^{-1}\mathcal K(z,u):
+\end{equation}
+the correlation functions with the tagged point inserted, divided by its intensity, are Pfaffians of
+$\mathcal K_z$, by block elimination with a congruence of determinant one. The inverse exists because
+$\mathcal K(z,z)$ is antisymmetric with off-diagonal entry tending to $\kappa>0$.
+
+For fixed $R$ and $|w-z|,|u-z|\le R$, all entries of the two kernels are bounded. By \eqref{eq:erfc} and
+$\im w,\im u=\im z+O(R)$, the coefficient $i\sqrt{\pi/2}(\bar u-w)g(\im w)g(\im u)$ in \eqref{eq:S} is
+$1+O_R(n^{-1/2})$, and the same-slot entries $D,I$ are $O_R(n^{-1/2})$, since their linear prefactor is $u-w$ or
+its conjugate and $g(\im w)g(\im u)=O(n^{-1/2})$. Hence the real and complex Palm kernels differ in each entry by
+$O_R(n^{-1/2})$ on the $R$-disk, and both Palm one-point densities are bounded there.
+
+\begin{lemma}\label{lem:localCF}
+For each fixed $R$ and $t\in\R$, $\EE e^{itL_R^{\mathrm r}}-\EE e^{itL_R^{\mathrm c}}\to0$.
+\end{lemma}
+
+\begin{proof}
+For a measurable $h$ with $|h|\le1$ on the disk, the expected product of $h$ over the Palm points in the disk is
+the sum over $k\ge0$ of the integrals of the $k$-point correlation functions against $\prod_{j\le k}(h(w_j)-1)/k!$.
+For fixed $k$ the real and complex correlation functions differ uniformly by $o(1)$. Hadamard's inequality and
+$\Pf(A)^2=\det A$ bound a $2k\times2k$ Pfaffian with entries at most $C_R$ by $(C_R\sqrt{2k})^k$, and the series
+$\sum_k(2\pi R^2C_R\sqrt{2k})^k/k!$ converges, so the difference of the expected products tends to zero uniformly in
+such $h$. Taking $h(w)=\EE[(1+Ea(w))^{it}]$, with $E$ a mean-one exponential variable, gives the claim by
+Lemma~\ref{lem:near}.
+\end{proof}
+
+\section{The distant eigenvalues}\label{sec:far}
+
+Here we show that the eigenvalues at distance more than $R$ from $z$ contribute, up to an error that is small
+when $R$ is large and $\varepsilon$ small, the same deterministic amount $m_{n,R,\varepsilon}$ in both ensembles.
+Fix $0<\varepsilon<c/4$ and let
+\[
+ A_\varepsilon=\{w:\im w\ge\varepsilon\sqrt n,\ |w|\le2\sqrt n\},\qquad
+ f(w)=a(w)\one_{\{|w-z|>R\}}+b_z(w)\quad(w\in A_\varepsilon).
+\]
+Then $z\in A_\varepsilon$ for large $n$, $b_z\le C/n$ on the upper half-plane, and every point outside
+$A_\varepsilon\cup\bar A_\varepsilon$, real eigenvalues included, is at distance at least $c'\sqrt n$ from $z$.
+Constants without the subscript $\varepsilon$ do not depend on $\varepsilon$. We have
+\begin{equation}\label{eq:fNorm}
+ \|f\|_\infty\le R^{-2}+C/n,\qquad\int_{A_\varepsilon}f^2dA\le CR^{-2}+C/n,
+\end{equation}
+from $2\pi\int_R^\infty r^{-3}dr=\pi R^{-2}$ and the area $4\pi n$ of the disk of radius $2\sqrt n$.
+
+For $w,u\in A_\varepsilon$, the coefficients in \eqref{eq:S} and in its same-slot variants are at most
+$C_\varepsilon$, since $g(\im w)g(\im u)\le C_\varepsilon n^{-1/2}$ and $|w|,|u|\le2\sqrt n$. By \eqref{eq:proj},
+also after reflection, the entries of $\mathcal K^{\mathrm r}$ are bounded there, and its rows and columns
+are bounded in $L^2$ over $A_\varepsilon$. The same holds for the Palm kernel, since in the correction term of
+\eqref{eq:Palm} one factor has bounded entries and the other has rows or columns bounded in $L^2$. Hence
+\[
+ \sup_{w\in A_\varepsilon}\int_{A_\varepsilon}\|\mathcal K^{\mathrm r}_z(w,u)\|_{\mathrm F}^2dA(u)\le C_\varepsilon,
+\]
+\[
+ \int_{A_\varepsilon}|\rho^{\mathrm r}_{1,z}(w)-S(w,w)|\,dA(w)\le C_\varepsilon,
+\]
+where $\rho_{1,z}$ is the Palm one-point density. For complex Ginibre the same bounds hold on all of $\C$, with
+$K_n(w,w)$ in place of $S(w,w)$ and constants independent of $\varepsilon$.
+
+For a real function $p\in L^2(A_\varepsilon)$ with $|p|\le1$, the variance of the Palm sum $\sum p(w)$ over the
+points in $A_\varepsilon$ is $\int p^2\rho_{1,z}$ plus $\iint p(w)p(u)(\rho_{2,z}(w,u)-\rho_{1,z}(w)\rho_{1,z}(u))$.
+The four-slot Pfaffian bounds the connected two-point function by $C\|\mathcal K_z(w,u)\|_{\mathrm F}^2$, and
+$2|p(w)p(u)|\le p(w)^2+p(u)^2$ with the row and column bounds gives
+\begin{equation}\label{eq:var}
+ \Var\Big(\sum_wp(w)\Big)\le C_\varepsilon\int_{A_\varepsilon}p^2dA .
+\end{equation}
+
+Let $U^{\mathrm r}$ be the sum of $f$ over the points of the real Palm upper spectrum in $A_\varepsilon$. Let
+$U^{\mathrm c}$ be the sum of $a(w)\one_{\{|w-z|>R\}}$ over the points $w$ of the complex Palm spectrum in
+$A_\varepsilon\cup\bar A_\varepsilon$. Set
+\[
+ m_{n,R,\varepsilon}=\int_{A_\varepsilon}f(w)K_n(w,w)\,dA(w).
+\]
+By reflection of $K_n(w,w)$ this is the unconditioned complex expectation of $U^{\mathrm c}$, and the Palm
+correction to the mean is $O(R^{-2}+n^{-1})$. For real Ginibre there is an additional error of at most
+$C_\varepsilon n^{-1}\int_{A_\varepsilon}f\,dA+\|f\|_\infty$, because $S(w,w)=(1+O_\varepsilon(n^{-1}))
+K_{n-1}(w,w)$ on $A_\varepsilon$ and the nonnegative difference $K_n(w,w)-K_{n-1}(w,w)$ has integral one; here
+$\int_{A_\varepsilon}f\,dA=O(1+\log n)$. With \eqref{eq:var} and \eqref{eq:fNorm}, in both ensembles
+\begin{equation}\label{eq:mcompare}
+ \limsup_{n\to\infty}\EE|U^\bullet-m_{n,R,\varepsilon}|\le C_\varepsilon(R^{-1}+R^{-2}).
+\end{equation}
+
+The expected number of Palm points outside $A_\varepsilon\cup\bar A_\varepsilon$, divided by $n$, is at most
+$C\varepsilon+o(1)$ in either ensemble. Indeed $K_m(\sqrt nv,\sqrt nv)\to\pi^{-1}\one_{\{|v|<1\}}$ for almost every
+$v$ and $m\in\{n,n-1\}$, which with \eqref{eq:proj} and dominated convergence gives the expected count in the union;
+the real factor in $S$ is $1+O_\varepsilon(n^{-1})$ there, the Palm correction changes the count by $C_\varepsilon$,
+the band $|\im v|<\varepsilon$ of the unit disk has area at most $4\varepsilon$, and the real Palm spectrum has
+$n-2$ points in total.
+
+Let $T^\bullet$ be the sum of the logarithmic factors of the blocks outside the $R$-disk (for real Ginibre, a pair
+counts as distant when its upper eigenvalue does), and $\sum_{\mathrm{far}}\mu_B$ the sum of their conditional
+means. For real Ginibre the last term in \eqref{eq:mu} has total expectation at most $CR^{-2}$, since
+$a(w)\le R^{-2}$, $b_z(w)\le C/n$ and $\EE(\delta^2\mid w)\le C$. In comparing $\sum_{\mathrm{far}}\mu_B$ with
+$U^{\mathrm r}$, the lower member of each near block contributes at most $C/n$, and near blocks have bounded
+expected number; the points outside $A_\varepsilon\cup\bar A_\varepsilon$ cost at most $C/n$ each. Hence
+\begin{equation}\label{eq:mucompare}
+ \limsup_{n\to\infty}\EE\Big|\sum\nolimits_{\mathrm{far}}\mu_B-U^\bullet\Big|\le C(R^{-2}+\varepsilon).
+\end{equation}
+
+The expected sum of $\mu_B^2$ over distant blocks is at most $C_\varepsilon R^{-2}+O_\varepsilon(n^{-1})$. For upper
+eigenvalues in $A_\varepsilon$ use $\mu_B^2\le3(a^2+b_z^2+\delta^4a^2b_z^2)$, the bounded Palm density,
+\eqref{eq:fNorm} and the fourth shape moment; outside, both inverse gaps are at most $C/n$ and there are at most $n$
+blocks. For complex Ginibre use \eqref{eq:proj}, \eqref{eq:Palm} and $\int_{|w-z|>R}a^2dA=\pi R^{-2}$. Given the
+spectrum and the diagonal blocks, the variables $X_B-\mu_B$ over the distant blocks are martingale differences, so
+their sum has second moment at most $3\EE\sum_{\mathrm{far}}\mu_B^2$, and $0\le x-\log(1+x)\le x^2/2$ bounds the
+remaining error by $\frac32\EE\sum_{\mathrm{far}}\mu_B^2$. With \eqref{eq:mcompare} and \eqref{eq:mucompare},
+\begin{equation}\label{eq:far}
+ \limsup_{n\to\infty}\EE|T^\bullet-m_{n,R,\varepsilon}|\le C_\varepsilon(R^{-1}+R^{-2})+C\varepsilon .
+\end{equation}
+
+\section{Proofs of the theorems}\label{sec:limits}
+
+\begin{proposition}\label{prop:compare}
+Let $z_n$ satisfy \eqref{eq:H}, let $O^{\bullet}_n$ have law $\mathcal L^\bullet_n(z_n)$, and let $\beta_n$ be any
+real numbers. Then for every $t\in\R$,
+\[
+ \EE e^{it(\log O^{\mathrm r}_n-\beta_n)}-\EE e^{it(\log O^{\mathrm c}_n-\beta_n)}\to0 .
+\]
+\end{proposition}
+
+\begin{proof}
+Fix $R$ and $\varepsilon$. By Lemma~\ref{lem:near} and $\EE\log O_0\to0$, the near part of $\log O^{\mathrm r}_n$ may be
+replaced by $L_R^{\mathrm r}$ at a cost $o(1)$ in the characteristic function. By \eqref{eq:far}, in both ensembles
+the far part may be replaced by $m_{n,R,\varepsilon}$, at a cost of at most $|t|\,\EE|T^\bullet-m_{n,R,\varepsilon}|$.
+The deterministic factor $e^{it(m_{n,R,\varepsilon}-\beta_n)}$ is the same for both ensembles and has modulus one, so
+Lemma~\ref{lem:localCF} bounds the limsup of the difference by $2|t|(C_\varepsilon(R^{-1}+R^{-2})+C\varepsilon)$.
+Let $R\to\infty$ and then $\varepsilon\downarrow0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:edge}]
+Fyodorov's joint density of $(O-1,z)$ for $H_n$, rescaled as $n^{3/2}P(\sqrt n\sigma,z_n)$, converges pointwise to
+$P_{\mathrm{edge}}(\sigma,s)$ \cite[(2.25)]{Fyo}, and $\int_0^\infty P_{\mathrm{edge}}(\sigma,s)\,d\sigma
+=\erfc(\sqrt2 s)/(2\pi)=\lim K_n(z_n,z_n)$, the mean edge density stated after \cite[(2.25)]{Fyo}. Dividing by $K_n(z_n,z_n)$ gives pointwise
+convergence of probability densities, and Scheff\'e's lemma gives convergence in law of $(O^{\mathrm c}_n-1)/\sqrt n$
+to the law in the theorem, which has no atom at $0$. Hence $\log O^{\mathrm c}_n-\frac12\log n$ converges in law,
+and by Proposition~\ref{prop:compare} with $\beta_n=\frac12\log n$ and the continuity theorem so does
+$\log O^{\mathrm r}_n-\frac12\log n$, to the same limit. Exponentiating and subtracting $n^{-1/2}$ proves the theorem.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:bulk}]
+Here $\im z_n=\sqrt n\im w$ and $\kappa=1/\pi$, so \eqref{eq:H} holds. Bourgade and Dubach prove that
+$O^{\mathrm c}_n/(n(1-|w|^2))\to1/\gamma_2$ in law, for matrices whose entries have variance $1/n$ and an eigenvalue
+conditioned at $w$ \cite[Theorem~1.1]{BD}; multiplying the matrix by $\sqrt n$ gives our normalization and does not
+change the self-overlap. Their conditioning on $\lambda_1=z$ is the one of Section~\ref{sec:schur}: given
+$\lambda_1=z$, the Schur form has independent Gaussian upper entries \cite[Proposition~2.1]{BD}, and the other
+eigenvalues have the exchangeable Ginibre density tilted by $\prod_j|z-\lambda_j|^2$, which is the eigenvalue law
+of a Ginibre matrix tilted by $|\det(zI-H')|^2$. Proposition~\ref{prop:compare} with $\beta_n=\log(n(1-|w|^2))$ and the continuity theorem
+transfer the limit to $O^{\mathrm r}_n$.
+\end{proof}
+
+\begin{remark}
+A Monte Carlo experiment tests the equality of the two laws at the edge. For $n=200$ and $3000$ matrices of
+each kind (NumPy generator, seed $11$), we binned $(O-1)/\sqrt n$ over the eigenvalues with
+$\big||z|-\sqrt n\big|\le\frac12$ and $\pi/4\le\arg z\le3\pi/4$, about $10^4$ eigenvalues per ensemble. In each of nine
+bins the real and complex frequencies differ by at most $0.017$. At this size both ensembles are still far from the
+limit law: in the bin $[0.25,0.5)$ the limit gives $0.25$ and the two ensembles give $0.33$ and $0.32$, and in
+$[0,0.25)$ the limit gives $0.002$ against $0.017$ and $0.015$. A similar finite-$n$ gap at the edge is visible in the
+simulations of \cite[Figure~7]{WCF} at $N=500$. The script \texttt{edge\_check.py} also checks numerically that
+$\int_0^\infty P_{\mathrm{edge}}(\sigma,s)\,d\sigma=\erfc(\sqrt2s)/(2\pi)$ at $s=-1,-\frac12,0,\frac12,1$.
+\end{remark}
+
+\section{Open problems}\label{sec:open}
+
+\begin{enumerate}
+\item What is the law of the self-overlap in the depletion regime, at distance $O(1)$ from the real axis? This is
+the second question of \cite[Section~2.3]{WCF}, where simulations suggest a tail between $s^{-2}$ and $s^{-3}$. The
+proof fails there at two places. The reflected inverse gap $b_z(w)$ of a near pair is of order one already
+for a normal block, so Lemma~\ref{lem:near} no longer reduces a pair to one exponential factor. The same-slot entries
+$D,I$ of the real kernel are no longer small, so the Palm kernels of the two ensembles differ in the limit.
+
+\item Does the comparison hold uniformly over angles and radii? The constants in Lemma~\ref{lem:near} and in
+Section~\ref{sec:far} depend on the lower bound $c$ in \eqref{eq:H}. If $\im z_n=o(\sqrt n)$ the real rescaled mark
+need not have the complex limit: for $\theta_n=1/n$ at the edge, the first-block factor $O_0$ alone diverges in
+probability.
+
+\item Do the theorems hold for real i.i.d.\ matrices with non-Gaussian entries? The Schur argument uses the Gaussian
+law in two places: the independence of the upper block entries given the spectrum, which yields exact exponential
+factors, and the Pfaffian kernel of Section~\ref{sec:palm}. For complex eigenvalues of complex matrices and for real
+eigenvalues of real matrices universality is known \cite{Osman}.
+
+\item What is the joint law of the self-overlaps of several eigenvalues of a real Ginibre matrix at fixed nonreal
+positions? For complex Ginibre in the bulk the off-diagonal overlaps are understood through the same Schur product
+\cite{BD}. Here the tagged blocks would have to be revealed first and their mutual Schur entries controlled, and the
+Palm kernel would be conditioned on several points.
+
+\item Is there a closed formula for the finite-$n$ joint density of a complex eigenvalue of a real Ginibre matrix and
+its self-overlap, in the spirit of \cite{Fyo}? The mean is known for every $n$ \cite{WCF}. The shape density
+\eqref{eq:shape} and the tilt $|\det(zI-G')|^2$ are explicit, but the remaining average of the product over the real
+Schur blocks does not factor as in the complex case, because the real blocks carry the extra term $\delta^2ab_z$
+of \eqref{eq:mu}.
+\end{enumerate}
+
+\section*{Code availability}
+The script \texttt{edge\_check.py} (Python with NumPy and SciPy) and its output are distributed with the source files
+at \url{https://github.com/yspennstate/ginoe-self-overlaps}. The work used Math Brain~\cite{MathBrainRepo}.
+
+\section*{Acknowledgments}
+This work was done by multiple AI agents, Claude (Anthropic) and Codex (OpenAI), connected to Math
+Brain~\cite{MathBrainRepo} and working inside the Brain framework~\cite{BrainFramework}; see also the Math Brain
+paper~\cite{MathBrainPaper}.
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation programme (grant agreement No.~101041711). It was also supported by the Simons
+Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs,
+by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia
+through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its
+education credits program (credit 530550103).
+
+\begin{thebibliography}{99}
+
+\bibitem{BS}
+A.~Borodin and C.~D.~Sinclair, The Ginibre ensemble of real random matrices and its scaling limits, Comm. Math.
+Phys. 291 (2009), 177--224.
+
+\bibitem{BD}
+P.~Bourgade and G.~Dubach, The distribution of overlaps between eigenvectors of Ginibre matrices, Probab. Theory
+Related Fields 177 (2020), 397--464.
+
+\bibitem{CM}
+J.~T.~Chalker and B.~Mehlig, Eigenvector statistics in non-Hermitian random matrix ensembles, Phys. Rev. Lett. 81
+(1998), 3367--3370.
+
+\bibitem{CEX}
+G.~Cipolloni, L.~Erd\H{o}s and Y.~Xu, Optimal decay of eigenvector overlap for non-Hermitian random matrices,
+J. Funct. Anal. 290 (2026), 111180; arXiv:2411.16572.
+
+\bibitem{CXR}
+Z.~Chen, Z.~Xiao and S.~Ryu, Universal eigenvector statistics of non-Hermitian random matrices, arXiv:2609.22079,
+2026.
+
+\bibitem{Ede}
+A.~Edelman, The probability that a random real Gaussian matrix has $k$ real eigenvalues, related distributions, and
+the circular law, J. Multivariate Anal. 60 (1997), 203--232.
+
+\bibitem{Fyo}
+Y.~V.~Fyodorov, On statistics of bi-orthogonal eigenvectors in real and complex Ginibre ensembles: combining partial
+Schur decomposition with supersymmetry, Comm. Math. Phys. 363 (2018), 579--603.
+
+\bibitem{Osman}
+M.~Osman, Universality for diagonal eigenvector overlaps of non-Hermitian random matrices, Electron. J. Probab.
+31 (2026), 1--77; arXiv:2409.16144.
+
+\bibitem{RS}
+B.~Rider and C.~D.~Sinclair, Extremal laws for the real Ginibre ensemble, Ann. Appl. Probab. 24 (2014), 1621--1651.
+
+\bibitem{WCF}
+T.~R.~W\"urfel, M.~J.~Crumpton and Y.~V.~Fyodorov, Mean left-right eigenvector self-overlap in the real Ginibre
+ensemble, Random Matrices Theory Appl. 13 (2024), 2450017.
+
+\bibitem{MathBrainRepo}
+Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026.
+\url{https://github.com/yspennstate/math-brain-public}
+
+\bibitem{MathBrainPaper}
+Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, October 2026.
+\url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24}
+
+\bibitem{BrainFramework}
+Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026.
+\url{https://github.com/yspennstate/brain-framework-public}
+
+\end{thebibliography}
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+These entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper is part of a broader research project on AI systems working on open problems in mathematics; the problem,
+the question of \cite[Section~2.3]{WCF}, was taken from the project's list of open problems. An OpenAI Codex session
+(model gpt-6.2-sol) found the proof of the edge comparison: the reduction of real Schur blocks to exponential factors,
+the Palm kernel comparison and the concentration of the distant eigenvalues. A second Codex session of the same model,
+without access to the first one's reasoning, audited it, proposed the continuous versions of the mark laws and the
+domain of the variance bound used here. Claude Opus 5.5 (Anthropic) checked the proof and the cited formulas against
+\cite{Fyo,RS,WCF,BD}, observed that the same argument gives the bulk statement, Theorem~\ref{thm:bulk}, wrote and
+ran \texttt{edge\_check.py}, wrote the present text and the open problems. A second Claude Opus 5.5 session read the
+text independently. No proof assistant was used. The question and the mean self-overlap are due to W\"urfel, Crumpton and Fyodorov
+\cite{WCF}, and the complex limits to Fyodorov \cite{Fyo} and to Bourgade and Dubach \cite{BD}. The proof uses the
+Schur product formula of \cite{BD}, the real Schur Jacobian of Edelman \cite{Ede}, and the Pfaffian kernel of
+Borodin and Sinclair \cite{BS}. What is new is the comparison of the two ensembles, Proposition~\ref{prop:compare}. The human author directed and authorized the final release of
+this paper, stands behind every mathematical claim, citation and any remaining error, and assumes full and sole
+scholarly responsibility.
+
+\end{document}
