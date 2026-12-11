@@ -1,6 +1,10 @@
 # Self-overlaps of complex eigenvalues of real Ginibre matrices
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25092390.svg)](https://doi.org/10.5281/zenodo.25092390)
+
 Author: Yitzchak Shmalo, The Hebrew University of Jerusalem.
+
+Archived on Zenodo: https://doi.org/10.5281/zenodo.25092390
 
 For a nonreal eigenvalue of an n×n real Ginibre matrix, conditioned to lie at a given point at distance of order √n
 from the real axis, we prove that its diagonal overlap (the self-overlap of its left and right eigenvectors) has the
