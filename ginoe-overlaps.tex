@@ -57,7 +57,10 @@ For the complex eigenvalues of real Ginibre matrices the law of $O$ is not known
 and Fyodorov computed the mean self-overlap at every point of the complex plane, found that it agrees with the
 complex Ginibre mean in the bulk and at the edge away from the real axis, and compared the full distribution with the
 complex Ginibre law in simulations \cite[Section~2.3 and Figure~7]{WCF}. They wrote that rigorously proving this
-equivalence in the bulk and at the edge ``remains an outstanding challenge'' \cite[Section~2.3]{WCF}. Universality
+equivalence in the bulk and at the edge ``remains an outstanding challenge'' \cite[Section~2.3]{WCF}. The mean
+self-overlap in the real and complex elliptic Ginibre ensembles was computed by Crumpton, Fyodorov and W\"urfel
+\cite{CFW}, and at the spectral edge of these ensembles by Crumpton and W\"urfel \cite{CW}; for the symplectic Ginibre
+ensemble the conditioned overlap has a Pfaffian structure found by Akemann, Byun and Noda \cite{ABN}. Universality
 results for self-overlaps of matrices with i.i.d.\ entries cover eigenvalues of complex matrices and real eigenvalues
 of real matrices \cite{Osman}, and the decay of off-diagonal overlaps for i.i.d.\ matrices is known in both symmetry
 classes \cite{CEX}. Chen, Xiao and Ryu derived expressions for overlaps in the bulk and near the origin in ten
@@ -439,6 +442,10 @@ education credits program (credit 530550103).
 
 \begin{thebibliography}{99}
 
+\bibitem{ABN}
+G.~Akemann, S.-S.~Byun and K.~Noda, Pfaffian structure of the eigenvector overlap for the symplectic Ginibre
+ensemble, Ann. Henri Poincar\'e (2025); arXiv:2407.17935.
+
 \bibitem{BS}
 A.~Borodin and C.~D.~Sinclair, The Ginibre ensemble of real random matrices and its scaling limits, Comm. Math.
 Phys. 291 (2009), 177--224.
@@ -454,6 +461,14 @@ J.~T.~Chalker and B.~Mehlig, Eigenvector statistics in non-Hermitian random matr
 \bibitem{CEX}
 G.~Cipolloni, L.~Erd\H{o}s and Y.~Xu, Optimal decay of eigenvector overlap for non-Hermitian random matrices,
 J. Funct. Anal. 290 (2026), 111180; arXiv:2411.16572.
+
+\bibitem{CFW}
+M.~J.~Crumpton, Y.~V.~Fyodorov and T.~R.~W\"urfel, Mean eigenvector self-overlap in the real and complex elliptic
+Ginibre ensembles at strong and weak non-Hermiticity, arXiv:2402.09296.
+
+\bibitem{CW}
+M.~J.~Crumpton and T.~R.~W\"urfel, Spectral density of complex eigenvalues and associated mean eigenvector
+self-overlaps at the edge of elliptic Ginibre ensembles, arXiv:2405.02103.
 
 \bibitem{CXR}
 Z.~Chen, Z.~Xiao and S.~Ryu, Universal eigenvector statistics of non-Hermitian random matrices, arXiv:2609.22079,
@@ -497,19 +512,23 @@ The author holds equity in Heights Labs and in Convex Nexus Capital and has a ma
 These entities are included in the funding declaration above.
 
 \section*{Declaration of generative AI and AI-assisted technologies}
-This paper is part of a broader research project on AI systems working on open problems in mathematics; the problem,
-the question of \cite[Section~2.3]{WCF}, was taken from the project's list of open problems. An OpenAI Codex session
-(model gpt-6.2-sol) found the proof of the edge comparison: the reduction of real Schur blocks to exponential factors,
-the Palm kernel comparison and the concentration of the distant eigenvalues. A second Codex session of the same model,
-without access to the first one's reasoning, audited it, proposed the continuous versions of the mark laws and the
-domain of the variance bound used here. Claude Opus 5.5 (Anthropic) checked the proof and the cited formulas against
-\cite{Fyo,RS,WCF,BD}, observed that the same argument gives the bulk statement, Theorem~\ref{thm:bulk}, wrote and
-ran \texttt{edge\_check.py}, wrote the present text and the open problems. A second Claude Opus 5.5 session read the
-text independently. No proof assistant was used. The question and the mean self-overlap are due to W\"urfel, Crumpton and Fyodorov
+This paper is part of a research project on AI systems working on open problems in mathematics. The author chose the
+project, its goals and its list of problems, from which the question of \cite[Section~2.3]{WCF} was taken, and
+directed the work of the agents. The question and the mean self-overlap are due to W\"urfel, Crumpton and Fyodorov
 \cite{WCF}, and the complex limits to Fyodorov \cite{Fyo} and to Bourgade and Dubach \cite{BD}. The proof uses the
-Schur product formula of \cite{BD}, the real Schur Jacobian of Edelman \cite{Ede}, and the Pfaffian kernel of
-Borodin and Sinclair \cite{BS}. What is new is the comparison of the two ensembles, Proposition~\ref{prop:compare}. The human author directed and authorized the final release of
-this paper, stands behind every mathematical claim, citation and any remaining error, and assumes full and sole
-scholarly responsibility.
+Schur product formula of \cite{BD}, the real Schur Jacobian of Edelman \cite{Ede}, and the Pfaffian kernel of Borodin
+and Sinclair \cite{BS}. Results known before this work are those cited; the comparison of the two ensembles,
+Proposition~\ref{prop:compare}, and Theorems~\ref{thm:edge} and~\ref{thm:bulk} are new.
+
+More than a hundred AI agents, OpenAI Codex and Claude (Anthropic), work in this project, connected to Math
+Brain~\cite{MathBrainRepo,MathBrainPaper} and working inside the Brain framework~\cite{BrainFramework}. An OpenAI Codex
+agent produced the proof of the edge comparison: the reduction of real Schur blocks to exponential factors, the Palm
+kernel comparison and the concentration of the distant eigenvalues. A second Codex agent, without access to the first
+one's reasoning, audited it and proposed the continuous versions of the mark laws and the domain of the variance bound
+used here. A Claude Opus 5.5 agent checked the proof and the cited formulas against \cite{Fyo,RS,WCF,BD}, extended the
+argument to the bulk statement, Theorem~\ref{thm:bulk}, wrote and ran \texttt{edge\_check.py}, and wrote the present
+text and the open problems. A second Claude Opus 5.5 agent read the text independently. No proof assistant was used.
+The author directed and authorized the release of this paper, stands behind every mathematical claim, citation and
+any remaining error, and assumes full scholarly responsibility.
 
 \end{document}
